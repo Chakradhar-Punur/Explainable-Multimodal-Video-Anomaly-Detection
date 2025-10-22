@@ -1,0 +1,7 @@
+Paper 1: A Close Look into Human Activity Recognition Models using Deep Learning
+- Human activity Recognication can be divided into 2 categories:
+  1. Vision Based Recognication
+    1.1 uses one or more cameras for collecting video samples of human activities
+    1.2 Includes multiple views for determining a single action or single view
+  2. Sensor Based Recognication
+    2.1 uses sensors from mobile devices or body attachments
