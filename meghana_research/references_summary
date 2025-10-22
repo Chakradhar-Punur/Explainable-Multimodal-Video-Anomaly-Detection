@@ -1,7 +1,12 @@
-Paper 1: A Close Look into Human Activity Recognition Models using Deep Learning
-- Human activity Recognication can be divided into 2 categories:
+Paper 1: A Close Look into Human Activity Recognition Models using Deep Learning (2204.13589v1)
+- Human activity Recognication(HAR) can be divided into 2 categories:
   1. Vision Based Recognication
     1.1 uses one or more cameras for collecting video samples of human activities
     1.2 Includes multiple views for determining a single action or single view
   2. Sensor Based Recognication
     2.1 uses sensors from mobile devices or body attachments
+- This paper uses the combination of deep learning models, CNN and LSTM, for analysing the human activity.
+- Vision based recognition is the dataset used.
+
+Paper 2: Deep learning models for real-life human activity recognition from smartphone sensor data (1-s2.0-S2542660523002482-main)
+- Explored HAR data, from smartphone sensor data, using CNN and LSTM
