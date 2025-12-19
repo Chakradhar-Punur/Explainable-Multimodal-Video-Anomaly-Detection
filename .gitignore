@@ -13,3 +13,9 @@
 *.h
 *.ini
 *.f90
+*.f
+*.pyf
+*.npy
+*.npz
+*.pyx
+/sit-packages/
