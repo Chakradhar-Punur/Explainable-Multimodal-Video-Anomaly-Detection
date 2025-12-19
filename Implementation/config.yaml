@@ -1,0 +1,74 @@
+# =========================
+# Global
+# =========================
+device: cpu
+
+# =========================
+# Model (used by Phase 1 + Phase 3)
+# =========================
+video:
+  feature_dim: 512
+
+fusion:
+  hidden_dim: 512
+  num_heads: 4
+
+text:
+  model_name: distilbert-base-uncased
+  embed_dim: 768
+  max_length: 64
+
+anomaly:
+  hidden_dim: 256
+
+# =========================
+# Phase 1 paths + training
+# =========================
+paths:
+  annotations_train: data/uca_train_annotations_with_features_split.json
+  annotations_val: data/uca_val_annotations_with_features_split.json
+  feature_root: data/features
+
+train:
+  lr: 0.0001
+  batch_size: 4
+  num_epochs: 20
+  weight_decay: 0.0
+  grad_clip: 0.0
+  log_every: 50
+  num_workers: 0
+
+# =========================
+# Phase 2 (Localizer)
+# =========================
+phase2:
+  text_model: distilbert-base-uncased
+  max_length: 64
+
+  train_annotations: data/uca_train_annotations_with_features_split.json
+  val_annotations: data/uca_val_annotations_with_features_split.json
+  feature_root: data/features
+
+  lr: 0.0001
+  batch_size: 2
+  epochs: 10
+  num_workers: 0
+  log_every: 1
+
+  output_ckpt: outputs/best_phase2.pt
+  output_metrics: outputs/phase2_eval_metrics.json
+  output_predictions: outputs/phase2_val_predictions.json
+
+# =========================
+# Phase 3 (Explainability)
+# =========================
+phase3:
+  annotations_val: data/uca_val_annotations_with_features_split.json
+  feature_root: data/features
+
+  ckpt_phase1: outputs/best_model.pt
+  phase2_predictions_val: outputs/phase2_val_predictions.json
+
+  out_dir: outputs/phase3
+  num_samples: 20
+  device: cpu
