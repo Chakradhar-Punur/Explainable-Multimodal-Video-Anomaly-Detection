@@ -18,4 +18,4 @@
 *.npy
 *.npz
 *.pyx
-/sit-packages/
+/site-packages/
